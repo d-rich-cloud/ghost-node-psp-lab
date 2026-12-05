@@ -1,36 +1,25 @@
-# Ghost-Node PSP Lab
+# Home Lab Portfolio
 
-A small "field lab" project that turns an old PSP, a Raspberry Pi 5, and an Asus router into a portable pentest / AI assistant setup.
+David W. Rich
 
-- **PSP** = HUD / field terminal (browser)
-- **Raspberry Pi 5** = Brain (Flask app + AI)
-- **Asus RT-AX92U** = Legacy WiFi bridge for the PSP
-- **Note 8 / Fire Tablet** = C2 and monitoring displays
+Notes from a small home lab: a recovered HP laptop, parts kept from a dead machine, a Raspberry Pi 5 security-research build, a portable PSP terminal, and an offline USB kit. Each folder is one project. The table names the public repository it came from.
 
-## Architecture
+Local network names, addresses, and site details are placeholders: `<LAB_SSID>`, `192.168.x.x`, `<LAB_SITE>`, `<WIFI_COUNTRY>`.
 
-1. Asus router broadcasts a 2.4 GHz "legacy" WiFi network:
-   - SSID: `GHOST_NODE_LAB`
-   - 2.4 GHz only, 20 MHz channel width
-   - Mode: Legacy / b/g compatible
-   - Auth: WPA-Auto-Personal, TKIP+AES
+Nmap, Aircrack-ng, Metasploit, and the other security tools in these notes are for this lab and for systems I am allowed to test.
 
-2. Raspberry Pi 5 connects to this network (Ethernet or WiFi) and runs a Flask web app on port `5000`.
+## Projects
 
-3. PSP connects to `GHOST_NODE_LAB` and opens the Pi's IP in its browser:
-   - Example: `http://192.168.50.20:5000`
+| Folder | Source repository | What the notes cover |
+| --- | --- | --- |
+| [ghost-node-psp](ghost-node-psp/) | [d-rich-cloud/ghost-node-psp](https://github.com/d-rich-cloud/ghost-node-psp) | PSP browser HUD. A Raspberry Pi 5 serves a small Flask page on a separate lab SSID. The page has no login; the project README records that risk and a simple authentication recommendation. |
+| [Kali-Linux-raspberry-pi-build](Kali-Linux-raspberry-pi-build/) | [d-rich-cloud/Kali-Linux-raspberry-pi-build](https://github.com/d-rich-cloud/Kali-Linux-raspberry-pi-build) | Hybrid Raspberry Pi OS and Kali toolset notes. The center of the write-up is the Wi-Fi Country 99 / DFS-UNSET failure: symptoms, diagnosis, and root cause. |
+| [hp-ubuntu-workstation](hp-ubuntu-workstation/) | [d-rich-cloud/hp-ubuntu-workstation](https://github.com/d-rich-cloud/hp-ubuntu-workstation) | HP laptop moved from a failed Windows disk to Ubuntu 24.04.3 LTS for lab work. |
+| [ops-toolkit-usb](ops-toolkit-usb/) | [d-rich-cloud/ops-toolkit-usb](https://github.com/d-rich-cloud/ops-toolkit-usb) | Layout of an ops USB stick. Images, manuals, and scripts stay on the stick. The README includes an ISO checksum and signature check. |
+| [Salvaging-laptop-parts-for-home-lab-builds](Salvaging-laptop-parts-for-home-lab-builds/) | [d-rich-cloud/Salvaging-laptop-parts-for-home-lab-builds](https://github.com/d-rich-cloud/Salvaging-laptop-parts-for-home-lab-builds) | Display, fans, speakers, Wi-Fi board, and SSD kept from a damaged Razer Blade, and what each part is for. |
 
-4. Note 8 and Fire Tablet also connect to `GHOST_NODE_LAB` to:
-   - SSH into the Pi
-   - View the same HUD in a modern browser
-   - Run tools like Fing / Termius / Haven / Meshtastic
+[d-rich-cloud/note8-room-guard](https://github.com/d-rich-cloud/note8-room-guard) has no commits and no files, so nothing from it is in this repository.
 
-## Quick Start (once on the Pi)
+## License
 
-Install dependencies:
-
-```bash
-sudo apt update
-sudo apt install -y python3 python3-pip
-pip3 install -r requirements.txt
-
+[MIT](LICENSE). Copyright 2026 David W. Rich.
