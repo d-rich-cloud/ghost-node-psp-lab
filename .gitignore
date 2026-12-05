@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Secrets and local network config
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_ed25519
+credentials.json
+secrets.*
+wpa_supplicant.conf
+*.nmconnection
+
+# Offline kit payloads. Keep images and manuals off this repo.
+*.iso
+*.img
+*.dmg
+*.qcow2
+*.vmdk
+
+# OS and editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
